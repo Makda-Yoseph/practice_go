@@ -25,7 +25,9 @@ func (app *application) routes() http.Handler {
 	// Catch-all Unmatched Route
 	mux.HandleFunc("/", app.notFoundRoute)
 
-	return mux
+	return app.recoverPanic(
+		app.logRequest(
+			app.enableCORS(mux)))
 }
 
 func (app *application) notFoundRoute(w http.ResponseWriter, r *http.Request) {
